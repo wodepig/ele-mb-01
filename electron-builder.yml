@@ -1,5 +1,6 @@
 appId: com.electron.app
 productName: ele-mb-01
+electronDist: D:\\soft\\electron
 directories:
   buildResources: build
 files:
