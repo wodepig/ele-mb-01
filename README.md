@@ -1,5 +1,5 @@
 # 问题
-添加electron-store后无法运行
+添加electron-store后无法运行，用mimiblink打包成功,运行报错, 日志在**报错/app.log**
 https://github.com/sindresorhus/electron-store/issues/289
 vite下正确的使用方式:
 ```ts
