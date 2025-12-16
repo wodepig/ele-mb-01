@@ -2,8 +2,20 @@ import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import StorePkg from 'electron-store';
+//@ts-ignore
+const Store = StorePkg.default || StorePkg;
+const windowStore = new Store({ name: 'window' });
+// import Store from 'electron-store';
+// import StorePkg from 'electron-store'
+//@ts-ignore
+// const Store = StorePkg.default || StorePkg
 
-function createWindow(): void {
+async function createWindow(): void {
+  //  const { default: Store } = await import('electron-store')
+  // const windowStore = new Store({ name: 'window' })
+  windowStore.set('width', 900)
+  windowStore.set('height', 670)
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 900,
