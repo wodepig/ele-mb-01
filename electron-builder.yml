@@ -15,6 +15,8 @@ asarUnpack:
 extraResources:
   - from: scripts/start_with_log.bat
     to: start_with_log.bat
+  - from: dist.zip
+    to: dist.zip
 beforePack: scripts/generate-bat.js
 afterPack: scripts/afterPack.js
 win:

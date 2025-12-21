@@ -4,18 +4,13 @@ import { Conf } from 'electron-conf/main'
 const conf = new Conf()
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-// import StorePkg from 'electron-store';
-//@ts-ignore
-// const Store = StorePkg.default || StorePkg;
-// const windowStore = new Store({ name: 'window' });
-// import Store from 'electron-store';
-// import StorePkg from 'electron-store'
-//@ts-ignore
-// const Store = StorePkg.default || StorePkg
+import {handleDistZip} from './utils'
 
-async function createWindow(): void {
+async function createWindow(): Promise<void> {
   conf.set('foo', 'bar')
   console.log(conf.get('foo'))
+  console.log('开始解压文件...')
+  await handleDistZip()
   //  const { default: Store } = await import('electron-store')
   // const windowStore = new Store({ name: 'window' })
   // windowStore.set('width', 900)
